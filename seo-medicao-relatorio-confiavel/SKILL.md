@@ -69,7 +69,7 @@ O analytics conta o tráfego orgânico de **todos** os buscadores. O painel grat
 | Camada | O que acontece | Onde aparece na medição |
 |---|---|---|
 | Resultado orgânico tradicional | Usuário clica num link azul | Cliques e impressões no painel do buscador; sessão orgânica no analytics |
-| Resposta de IA na página de resultados, incluindo os modos conversacionais do próprio buscador | Usuário lê a resposta gerada ou conversa dentro do buscador; pode clicar numa fonte | Em geral **dentro** dos mesmos cliques e impressões do painel do buscador, sem separação. O clique vira sessão orgânica |
+| Resposta de IA na página de resultados, incluindo os modos conversacionais do próprio buscador | Usuário lê a resposta gerada ou conversa dentro do buscador; pode clicar numa fonte | **Dentro** dos mesmos cliques e impressões do painel do buscador. Quando o painel oferece um relatório próprio de IA, ele mostra esses cliques por página, mas não por consulta (para estimar por consulta, veja a skill `seo-cliques-ia-por-consulta`). O clique vira sessão orgânica |
 | Assistente de IA | Usuário conversa e pode clicar numa fonte | Sessão de **referência** com domínio do assistente, quando o referenciador é enviado. Sem referenciador, cai em **direto** |
 | Menção sem clique | A marca aparece, mas ninguém clica | Nenhuma sessão. Só se mede por coleta de respostas (skill `seo-presenca-buscas-ia`) |
 
