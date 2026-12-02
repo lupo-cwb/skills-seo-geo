@@ -60,6 +60,7 @@ O tier vem do **impacto e da dependência**, nunca do rótulo da ação. "Conte�
 | [seo-presenca-buscas-ia](seo-presenca-buscas-ia/SKILL.md) | Quer entender como a marca, o conteúdo e os produtos aparecem em respostas de IA |
 | [seo-medicao-relatorio-confiavel](seo-medicao-relatorio-confiavel/SKILL.md) | Vai reportar SEO e GEO sem errar ou sobrepor números |
 | [seo-pesquisa-pauta-palavras-chave](seo-pesquisa-pauta-palavras-chave/SKILL.md) | Precisa decidir o que produzir ou otimizar com base em demanda real |
+| [seo-cliques-ia-por-consulta](seo-cliques-ia-por-consulta/SKILL.md) | Quer saber quais consultas trazem os cliques vindos das respostas de IA do buscador |
 
 ## Princípios que atravessam todas as skills
 
