@@ -137,7 +137,7 @@ Regras:
 - Quais **URLs** do site são citadas, em quais temas e com que frequência.
 - Quais **tipos de página** são citados (produto, categoria, guia, institucional, ajuda) e quais **nunca** são.
 - Páginas com bom ranking orgânico que não são citadas, e o inverso.
-- **Atributos das páginas citadas × não citadas** no mesmo tema: resposta direta no início, dados próprios ou números verificáveis, fontes externas referenciadas, autoria identificada, data de atualização visível e formato (guia, comparativo, lista, tabela). Apresente as diferenças como **padrão observado** nesta amostra, nunca como causa da citação.
+- **Atributos das páginas citadas × não citadas** no mesmo tema: resposta direta no início, dados próprios ou números verificáveis, fontes externas referenciadas, autoria identificada, data de atualização visível e formato (guia, comparativo, lista, tabela). Declare o denominador (quantas páginas citadas e quantas não citadas, por tema) e apresente as diferenças como **padrão observado** nesta amostra, nunca como causa da citação.
 
 ### 6. Analise as fontes concorrentes
 Nos temas em que você está ausente ou fraco, classifique os domínios citados por **tipo de fonte**: concorrente direto, varejista ou plataforma de revenda, mídia, comparador ou review, fórum ou comunidade, institucional ou acadêmico, governo, vídeo, enciclopédia.

@@ -134,7 +134,7 @@ Dentro de cada tier, ataque primeiro as correções de **template** (uma correç
 - **Apresentação** apenas com os itens verificados ou parcialmente verificados, um por slide: nome, contexto, status, prioridade, o que causa, exemplo real e próximo passo.
 - **Cruzamento dos universos**: rastreáveis × declaradas × indexadas × visíveis, com as divergências.
 - **Plano em tiers** agrupado por causa comum ou template.
-- **Resumo executivo** com as cinco ações de maior impacto e o que já está bom: as áreas verificadas com resultado OK, para que o time saiba o que proteger.
+- **Resumo executivo** com as cinco ações de maior impacto e o que já está bom: só as áreas com status verificado e resultado OK, nunca as não verificadas, para que o time saiba o que proteger.
 
 ## Se faltar informação
 - **Sem acesso ao painel do buscador:** a auditoria fica parcial. Siga com rastreio, sitemaps e leitura direta, marque como "não verificado" os itens de indexação, cobertura, ações manuais e segurança, e recomende obter o acesso.
