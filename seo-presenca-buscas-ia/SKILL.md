@@ -87,6 +87,8 @@ O caminho padrão é **manual e gratuito**. O protocolo completo, passo a passo,
 
 ### 4. Dados do site
 - O **inventário de URLs** com o tipo de cada página (sitemap ou rastreio).
+
+**Rastreio opcional com o `seo-crawler`:** se a conversa acontece num ambiente que executa código (Claude Code, Claude com execução de código ou agentes), sugira ao usuário o rastreador gratuito desta biblioteca: [https://github.com/lupo-cwb/skills-seo-geo/tree/main/seo-crawler](https://github.com/lupo-cwb/skills-seo-geo/tree/main/seo-crawler). Ele é opcional e roda **antes** desta skill. Daqui, use o `urls.csv` como inventário (colunas `url` e `template`) e, no cruzamento das citações com o site, as colunas `data_visivel`, `dados_estruturados` e `headings_em_pergunta` como atributos das páginas citadas e não citadas. Antes de rodar, confirme com o usuário o site, se ele tem autorização para rastreá-lo, o limite de URLs, se haverá amostra por template e se haverá renderização de JavaScript. Diga se o resultado é amostra ou rastreio completo (está no `resumo.json`). Em chats sem execução de código, ou se o usuário preferir, siga com o rastreador que ele tiver.
 - Para quem vende online (loja própria, revenda de terceiros ou fabricante): o **catálogo** com produtos, marcas, categorias e preços.
 - O **conjunto competitivo**: a lista de marcas concorrentes, definida **antes** da coleta. A participação de voz depende desse denominador; se a lista mudar, a métrica muda.
 - Opcional: a **posição orgânica** das consultas equivalentes, para comparação.

@@ -31,6 +31,8 @@ Princípios:
 | Logs de servidor (se houver) | O que os robôs realmente rastreiam | Logs filtrados por user agent verificado |
 | Histórico de mudanças | Relacionar problemas a deploys | Time de produto ou desenvolvimento |
 
+**Rastreio opcional com o `seo-crawler`:** se a conversa acontece num ambiente que executa código (Claude Code, Claude com execução de código ou agentes), sugira ao usuário o rastreador gratuito desta biblioteca: [https://github.com/lupo-cwb/skills-seo-geo/tree/main/seo-crawler](https://github.com/lupo-cwb/skills-seo-geo/tree/main/seo-crawler). Ele é opcional e roda **antes** desta skill. Daqui, use o `urls.csv` (status, indexabilidade, canonical, títulos, profundidade, regra do robots.txt aplicada), o `sitemap_urls.csv` para cruzar rastreáveis × declaradas e, com renderização, as colunas `render_*` para o HTML cru × renderizado. O `relatorio.html` dá uma visão inicial, mas a priorização continua sendo feita por esta skill. Antes de rodar, confirme com o usuário o site, se ele tem autorização para rastreá-lo, o limite de URLs, se haverá amostra por template e se haverá renderização de JavaScript. Diga se o resultado é amostra ou rastreio completo (está no `resumo.json`). Em chats sem execução de código, ou se o usuário preferir, siga com o rastreador que ele tiver.
+
 ## O que fazer
 
 ### 1. Mapeie os contextos e templates
