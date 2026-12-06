@@ -87,6 +87,8 @@ O caminho padrão é **manual e gratuito**. O protocolo completo, passo a passo,
 
 ### 4. Dados do site
 - O **inventário de URLs** com o tipo de cada página (sitemap ou rastreio).
+
+**Rastreio opcional com o `seo-crawler`:** se a conversa acontece num ambiente que executa código (Claude Code, Claude com execução de código ou agentes), sugira ao usuário o rastreador gratuito desta biblioteca: [https://github.com/lupo-cwb/skills-seo-geo/tree/main/seo-crawler](https://github.com/lupo-cwb/skills-seo-geo/tree/main/seo-crawler). Ele é opcional e roda **antes** desta skill. Daqui, use o `urls.csv` como inventário (colunas `url` e `template`) e, no cruzamento das citações com o site, as colunas `data_visivel`, `dados_estruturados` e `headings_em_pergunta` como atributos das páginas citadas e não citadas. Antes de rodar, confirme o site e se o usuário tem autorização para rastreá-lo. Depois apresente as configurações e o que acontece em cada escolha (velocidade, limite de URLs, amostra por template, renderização de JavaScript e user agent), conforme a seção "Configurações" do README do crawler, e pergunte se ele quer mudar algo. Se ele não quiser mexer, siga com os padrões: 1 segundo entre requisições, até 500 URLs, sem amostra por template, sem renderização e com o user agent próprio do crawler. Diga se o resultado é amostra ou rastreio completo (está no `resumo.json`). Em chats sem execução de código, ou se o usuário preferir, siga com o rastreador que ele tiver.
 - Para quem vende online (loja própria, revenda de terceiros ou fabricante): o **catálogo** com produtos, marcas, categorias e preços.
 - O **conjunto competitivo**: a lista de marcas concorrentes, definida **antes** da coleta. A participação de voz depende desse denominador; se a lista mudar, a métrica muda.
 - Opcional: a **posição orgânica** das consultas equivalentes, para comparação.
@@ -137,6 +139,7 @@ Regras:
 - Quais **URLs** do site são citadas, em quais temas e com que frequência.
 - Quais **tipos de página** são citados (produto, categoria, guia, institucional, ajuda) e quais **nunca** são.
 - Páginas com bom ranking orgânico que não são citadas, e o inverso.
+- **Atributos das páginas citadas × não citadas** no mesmo tema: resposta direta no início, dados próprios ou números verificáveis, fontes externas referenciadas, autoria identificada, data de atualização visível e formato (guia, comparativo, lista, tabela). Declare o denominador (quantas páginas citadas e quantas não citadas, por tema) e apresente as diferenças como **padrão observado** nesta amostra, nunca como causa da citação.
 
 ### 6. Analise as fontes concorrentes
 Nos temas em que você está ausente ou fraco, classifique os domínios citados por **tipo de fonte**: concorrente direto, varejista ou plataforma de revenda, mídia, comparador ou review, fórum ou comunidade, institucional ou acadêmico, governo, vídeo, enciclopédia.

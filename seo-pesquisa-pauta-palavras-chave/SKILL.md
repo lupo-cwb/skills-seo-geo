@@ -50,6 +50,8 @@ Use **pelo menos três fontes de entendimento diferentes**. Uma fonte só carreg
 
 ### Dados do site
 - O inventário de URLs com o tipo de página.
+
+**Rastreio opcional com o `seo-crawler`:** se a conversa acontece num ambiente que executa código (Claude Code, Claude com execução de código ou agentes), sugira ao usuário o rastreador gratuito desta biblioteca: [https://github.com/lupo-cwb/skills-seo-geo/tree/main/seo-crawler](https://github.com/lupo-cwb/skills-seo-geo/tree/main/seo-crawler). Ele é opcional e roda **antes** desta skill. Daqui, use o `urls.csv` como inventário para o mapeamento cluster → URL e a coluna `headings_em_pergunta` para ver se as perguntas do cluster aparecem como heading. Antes de rodar, confirme o site e se o usuário tem autorização para rastreá-lo. Depois apresente as configurações e o que acontece em cada escolha (velocidade, limite de URLs, amostra por template, renderização de JavaScript e user agent), conforme a seção "Configurações" do README do crawler, e pergunte se ele quer mudar algo. Se ele não quiser mexer, siga com os padrões: 1 segundo entre requisições, até 500 URLs, sem amostra por template, sem renderização e com o user agent próprio do crawler. Diga se o resultado é amostra ou rastreio completo (está no `resumo.json`). Em chats sem execução de código, ou se o usuário preferir, siga com o rastreador que ele tiver.
 - As consultas por URL (cliques, impressões, posição).
 - O catálogo, os serviços ou as áreas de negócio, para avaliar a aderência.
 
@@ -109,6 +111,13 @@ Para cada cluster:
 - **Não existe?** É lacuna: crie.
 
 Ligue as **perguntas** às URLs existentes. Para cada consulta pela qual uma URL aparece, associe as perguntas relacionadas encontradas. URLs sem nenhuma pergunta associada indicam tema raso ou intenção apenas transacional.
+
+Para cada pergunta ligada a uma URL, verifique **como a página responde**:
+- A pergunta aparece na página, de preferência como heading, na linguagem que o usuário usa?
+- A resposta vem **logo no início** da seção, de forma direta, antes do desenvolvimento? Em temas de definição, há uma frase que define o termo de forma clara?
+- O **formato** acompanha o que a SERP e as respostas de IA mostram para a pergunta: passos numerados para processos, tabela para comparações, lista para opções?
+
+Esses ajustes são editoriais e entram no plano como otimização de URL existente. Não há tamanho ideal de resposta nem formato que garanta destaque na SERP ou citação em IA: use o que a SERP do tema mostra como referência.
 
 ### 8. Avalie a oportunidade
 Dê uma nota a cada cluster em quatro critérios:

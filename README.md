@@ -37,6 +37,19 @@ Guia completo, triagem interativa e downloads: **[lucas-cassapula.com.br/ferrame
 
 Algumas skills têm uma pasta `references/` com material de apoio extenso, como checklists, protocolos e modelos.
 
+## seo-crawler: rastreio opcional antes das skills
+
+A pasta [`seo-crawler/`](seo-crawler/) traz um rastreador de site gratuito. Ele **não é uma skill**: é um processo de coleta opcional, feito antes das skills, que gera os insumos de rastreio que elas pedem e um relatório HTML com o resumo.
+
+**Critério de uso:**
+- **Opcional.** As skills continuam aceitando qualquer fonte de rastreio. O crawler é só mais um caminho gratuito.
+- **Só em ambientes que executam código:** Claude Code, Claude com execução de código, agentes ou o seu terminal. Em chats sem execução de código (ChatGPT, Gemini ou Claude sem essa função), use outro rastreador.
+- **Antes da skill.** Rode o crawler, confira no `resumo.json` se o resultado é amostra ou rastreio completo e só então passe os arquivos para a skill.
+- **Só em sites que você tem autorização para analisar**, com o atraso entre requisições e o user agent identificado.
+- **Você escolhe as configurações e sabe o que acontece.** Antes de rodar, a skill apresenta velocidade, limite de URLs, amostra por template, renderização de JavaScript e user agent, com o efeito de cada escolha. Se você não quiser mexer, valem os padrões. A tabela completa está no README do crawler.
+
+As skills que usam rastreio sugerem o crawler quando o ambiente permite: `seo-auditoria-tecnica-priorizada`, `seo-diagnostico-conteudo-pruning`, `seo-presenca-buscas-ia` e `seo-pesquisa-pauta-palavras-chave`. Instalação, opções e critérios de rastreio estão no [README do crawler](seo-crawler/README.md).
+
 ## Priorização por tiers
 
 Nenhuma skill impõe prazo. As ações são organizadas em **tiers**, e o usuário define o prazo de cada tier conforme a capacidade do time:
@@ -91,4 +104,4 @@ Sugestões e correções são bem-vindas pelas *issues* deste repositório.
 
 ## Licença
 
-Conteúdo licenciado sob [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Você pode usar, adaptar e redistribuir livremente, inclusive para fins comerciais, desde que cite a autoria (Lucas Cassapula) e indique se fez alterações.
+O código da pasta `seo-crawler/` é licenciado sob [MIT](seo-crawler/LICENSE). O restante do conteúdo é licenciado sob [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Você pode usar, adaptar e redistribuir livremente, inclusive para fins comerciais, desde que cite a autoria (Lucas Cassapula) e indique se fez alterações.

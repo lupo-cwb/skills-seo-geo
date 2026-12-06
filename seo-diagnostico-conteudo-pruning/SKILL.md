@@ -23,13 +23,15 @@ Uma tabela com **uma linha por URL de conteúdo**. Como montar cada bloco:
 
 | Bloco | Campos | Como obter |
 |---|---|---|
-| Inventário | URL, título, categoria, autor, data de publicação e de atualização | Sitemap do conteúdo, export do CMS ou rastreio do site |
+| Inventário | URL, título, categoria, autor, data de publicação e de atualização, e se a data aparece para o leitor na página | Sitemap do conteúdo, export do CMS ou rastreio do site |
 | Busca | Cliques, impressões, CTR e posição média no período disponível (idealmente um ano), mais as principais consultas por URL | Painel de desempenho gratuito do buscador, filtrado por página |
 | Engajamento e conversão | Sessões orgânicas, eventos relevantes, cliques para páginas de negócio, participação nos caminhos de conversão | Analytics, por página de entrada |
-| Rastreio | Status, indexabilidade, canonical, contagem de palavras, profundidade, links internos recebidos, links no corpo do texto | Rastreador de site. Versões gratuitas costumam limitar o número de URLs; em acervos grandes, use uma amostra estratificada por categoria e por faixa de tráfego |
+| Rastreio | Status, indexabilidade, canonical, contagem de palavras, headings, listas e tabelas por 1.000 palavras (sinal de legibilidade), profundidade, links internos recebidos, links no corpo do texto | Rastreador de site. Versões gratuitas costumam limitar o número de URLs; em acervos grandes, use uma amostra estratificada por categoria e por faixa de tráfego |
 | Autoridade | Sinal de links externos para a URL | Relatório de links do painel gratuito do buscador. A cobertura é parcial e amostrada: use como **sinal** (tem ou não tem links relevantes), não como contagem exata |
 | Performance | Métricas de experiência de campo por URL, quando houver | Relatório gratuito de experiência real de usuários |
 | IA (opcional) | Se a URL é citada em respostas de IA | Coleta de respostas conforme a skill `seo-presenca-buscas-ia`. Sem ela: uma amostra fixa de prompts sobre os temas do acervo, rodada em sessão anônima, registrando as URLs do site citadas como fonte |
+
+**Rastreio opcional com o `seo-crawler`:** se a conversa acontece num ambiente que executa código (Claude Code, Claude com execução de código ou agentes), sugira ao usuário o rastreador gratuito desta biblioteca: [https://github.com/lupo-cwb/skills-seo-geo/tree/main/seo-crawler](https://github.com/lupo-cwb/skills-seo-geo/tree/main/seo-crawler). Ele é opcional e roda **antes** desta skill. Daqui, use o `urls.csv` para os blocos Inventário e Rastreio (status, indexabilidade, canonical, contagem de palavras, headings, listas e tabelas por 1.000 palavras, profundidade, links internos recebidos, links no corpo do texto, data visível, órfãs) e o `links.csv`, que já separa os links do corpo do texto dos links de template. Antes de rodar, confirme o site e se o usuário tem autorização para rastreá-lo. Depois apresente as configurações e o que acontece em cada escolha (velocidade, limite de URLs, amostra por template, renderização de JavaScript e user agent), conforme a seção "Configurações" do README do crawler, e pergunte se ele quer mudar algo. Se ele não quiser mexer, siga com os padrões: 1 segundo entre requisições, até 500 URLs, sem amostra por template, sem renderização e com o user agent próprio do crawler. Diga se o resultado é amostra ou rastreio completo (está no `resumo.json`). Em chats sem execução de código, ou se o usuário preferir, siga com o rastreador que ele tiver.
 
 **Limite de exportação:** a exportação pela interface do painel do buscador traz um número limitado de linhas por tabela. Em sites médios ou grandes, a combinação consulta × página vem truncada sem aviso. Alternativas gratuitas: exportar em lotes, filtrando por diretório ou padrão de URL, ou acessar os dados por integrações gratuitas com planilhas ou painéis de dados, respeitando os limites de uso do painel. Declare na nota de método se a base foi truncada.
 
@@ -66,7 +68,7 @@ Um grupo com muitos posts e pouco resultado é sinal de estratégia, não de pos
 - Identifique **posts órfãos** (sem links internos recebidos) e posts com tráfego alto e nenhum link de saída para o negócio.
 
 ### 6. Analise conteúdo × desempenho com cautela
-- Tamanho do texto, profundidade, idade e número de links podem se associar a cliques. Use correlação por postos, mais robusta a extremos.
+- Tamanho do texto, profundidade, idade, número de links e legibilidade (medida por headings, listas e tabelas por 1.000 palavras) podem se associar a cliques. Use correlação por postos, mais robusta a extremos.
 - **Associação não prova causa.** Posts longos tendem também a ser mais antigos, mais linkados e mais atualizados.
 
 ### 7. Analise a performance

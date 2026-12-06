@@ -31,6 +31,8 @@ Princípios:
 | Logs de servidor (se houver) | O que os robôs realmente rastreiam | Logs filtrados por user agent verificado |
 | Histórico de mudanças | Relacionar problemas a deploys | Time de produto ou desenvolvimento |
 
+**Rastreio opcional com o `seo-crawler`:** se a conversa acontece num ambiente que executa código (Claude Code, Claude com execução de código ou agentes), sugira ao usuário o rastreador gratuito desta biblioteca: [https://github.com/lupo-cwb/skills-seo-geo/tree/main/seo-crawler](https://github.com/lupo-cwb/skills-seo-geo/tree/main/seo-crawler). Ele é opcional e roda **antes** desta skill. Daqui, use o `urls.csv` (status, indexabilidade, canonical, títulos, profundidade, regra do robots.txt aplicada), o `sitemap_urls.csv` para cruzar rastreáveis × declaradas e, com renderização, as colunas `render_*` para o HTML cru × renderizado. O `relatorio.html` dá uma visão inicial, mas a priorização continua sendo feita por esta skill. Antes de rodar, confirme o site e se o usuário tem autorização para rastreá-lo. Depois apresente as configurações e o que acontece em cada escolha (velocidade, limite de URLs, amostra por template, renderização de JavaScript e user agent), conforme a seção "Configurações" do README do crawler, e pergunte se ele quer mudar algo. Se ele não quiser mexer, siga com os padrões: 1 segundo entre requisições, até 500 URLs, sem amostra por template, sem renderização e com o user agent próprio do crawler. Diga se o resultado é amostra ou rastreio completo (está no `resumo.json`). Em chats sem execução de código, ou se o usuário preferir, siga com o rastreador que ele tiver.
+
 ## O que fazer
 
 ### 1. Mapeie os contextos e templates
@@ -134,7 +136,7 @@ Dentro de cada tier, ataque primeiro as correções de **template** (uma correç
 - **Apresentação** apenas com os itens verificados ou parcialmente verificados, um por slide: nome, contexto, status, prioridade, o que causa, exemplo real e próximo passo.
 - **Cruzamento dos universos**: rastreáveis × declaradas × indexadas × visíveis, com as divergências.
 - **Plano em tiers** agrupado por causa comum ou template.
-- **Resumo executivo** com as cinco ações de maior impacto.
+- **Resumo executivo** com as cinco ações de maior impacto e o que já está bom: só as áreas com status verificado e resultado OK, nunca as não verificadas, para que o time saiba o que proteger.
 
 ## Se faltar informação
 - **Sem acesso ao painel do buscador:** a auditoria fica parcial. Siga com rastreio, sitemaps e leitura direta, marque como "não verificado" os itens de indexação, cobertura, ações manuais e segurança, e recomende obter o acesso.
