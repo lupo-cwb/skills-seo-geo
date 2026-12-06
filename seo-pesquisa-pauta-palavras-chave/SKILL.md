@@ -110,6 +110,13 @@ Para cada cluster:
 
 Ligue as **perguntas** às URLs existentes. Para cada consulta pela qual uma URL aparece, associe as perguntas relacionadas encontradas. URLs sem nenhuma pergunta associada indicam tema raso ou intenção apenas transacional.
 
+Para cada pergunta ligada a uma URL, verifique **como a página responde**:
+- A pergunta aparece na página, de preferência como heading, na linguagem que o usuário usa?
+- A resposta vem **logo no início** da seção, de forma direta, antes do desenvolvimento? Em temas de definição, há uma frase que define o termo de forma clara?
+- O **formato** acompanha o que a SERP e as respostas de IA mostram para a pergunta: passos numerados para processos, tabela para comparações, lista para opções?
+
+Esses ajustes são editoriais e entram no plano como otimização de URL existente. Não há tamanho ideal de resposta nem formato que garanta destaque na SERP ou citação em IA: use o que a SERP do tema mostra como referência.
+
 ### 8. Avalie a oportunidade
 Dê uma nota a cada cluster em quatro critérios:
 

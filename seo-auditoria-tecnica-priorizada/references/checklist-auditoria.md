@@ -97,6 +97,9 @@ Avalie cada item **por contexto** (blog, loja, institucional etc.) e, quando fiz
 | 7.6 | Imagens com texto alternativo, nomes descritivos, formatos modernos e dimensões definidas | Rastreio de imagens | 4 |
 | 7.7 | Idioma declarado no HTML | HTML | 4 |
 | 7.8 | Diretivas de snippet (`nosnippet`, `max-snippet`, `data-nosnippet`) aplicadas só onde é intencional, porque limitam o que aparece no resultado e nas respostas geradas na SERP | Rastreio: meta robots e atributos | 2 |
+| 7.9 | Sinais de autoria e confiança: nas páginas de conteúdo, autor identificado com credenciais ou experiência no tema; no site, página institucional que explica quem está por trás e contato acessível | Amostra por template de conteúdo e páginas institucionais | 3 |
+| 7.10 | Data de publicação ou de atualização visível nas páginas de conteúdo, coerente com a data declarada nos dados estruturados e no sitemap | Amostra por template; rastreio das datas declaradas | 4 |
+| 7.11 | Metadados de compartilhamento (Open Graph e equivalentes) com título, descrição e imagem. Afetam a prévia em redes sociais e mensageiros, não o ranking | Rastreio | 5 |
 
 ## 8. Renderização e JavaScript
 

@@ -23,7 +23,7 @@ Uma tabela com **uma linha por URL de conteúdo**. Como montar cada bloco:
 
 | Bloco | Campos | Como obter |
 |---|---|---|
-| Inventário | URL, título, categoria, autor, data de publicação e de atualização | Sitemap do conteúdo, export do CMS ou rastreio do site |
+| Inventário | URL, título, categoria, autor, data de publicação e de atualização, e se a data aparece para o leitor na página | Sitemap do conteúdo, export do CMS ou rastreio do site |
 | Busca | Cliques, impressões, CTR e posição média no período disponível (idealmente um ano), mais as principais consultas por URL | Painel de desempenho gratuito do buscador, filtrado por página |
 | Engajamento e conversão | Sessões orgânicas, eventos relevantes, cliques para páginas de negócio, participação nos caminhos de conversão | Analytics, por página de entrada |
 | Rastreio | Status, indexabilidade, canonical, contagem de palavras, profundidade, links internos recebidos, links no corpo do texto | Rastreador de site. Versões gratuitas costumam limitar o número de URLs; em acervos grandes, use uma amostra estratificada por categoria e por faixa de tráfego |
@@ -66,7 +66,7 @@ Um grupo com muitos posts e pouco resultado é sinal de estratégia, não de pos
 - Identifique **posts órfãos** (sem links internos recebidos) e posts com tráfego alto e nenhum link de saída para o negócio.
 
 ### 6. Analise conteúdo × desempenho com cautela
-- Tamanho do texto, profundidade, idade e número de links podem se associar a cliques. Use correlação por postos, mais robusta a extremos.
+- Tamanho do texto, profundidade, idade, número de links e legibilidade (parágrafos curtos, subtítulos, listas, facilidade de escanear) podem se associar a cliques. Use correlação por postos, mais robusta a extremos.
 - **Associação não prova causa.** Posts longos tendem também a ser mais antigos, mais linkados e mais atualizados.
 
 ### 7. Analise a performance
