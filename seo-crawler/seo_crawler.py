@@ -371,6 +371,15 @@ def rastrear(args) -> None:
         urls_sitemap = ler_sitemaps(sessao, candidatos, hosts, args.timeout, args.max_sitemap, log)
         log(f"sitemaps: {len(urls_sitemap)} URLs declaradas")
 
+    total_estimado = min(args.max_urls, max(len(urls_sitemap), 1))
+    seg = total_estimado * (args.atraso * (2 if args.renderizar else 1) + 0.3)
+    log(f"Plano: {len(urls_sitemap)} URLs no sitemap · limite {args.max_urls} · "
+        f"{args.atraso:g}s entre requisições · renderização {'sim' if args.renderizar else 'não'} · "
+        f"tempo estimado ~{max(1, round(seg / 60))} min")
+    if len(urls_sitemap) > args.max_urls and not args.amostra_por_template:
+        log(f"  O sitemap tem mais URLs que o limite: o resultado será amostra. Para rastreio completo, "
+            f"use --max-urls acima de {len(urls_sitemap)}, ou use --amostra-por-template.")
+
     padroes = []
     for p in args.template:
         nome, _, rx = p.partition("=")

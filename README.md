@@ -46,6 +46,7 @@ A pasta [`seo-crawler/`](seo-crawler/) traz um rastreador de site gratuito. Ele 
 - **Só em ambientes que executam código:** Claude Code, Claude com execução de código, agentes ou o seu terminal. Em chats sem execução de código (ChatGPT, Gemini ou Claude sem essa função), use outro rastreador.
 - **Antes da skill.** Rode o crawler, confira no `resumo.json` se o resultado é amostra ou rastreio completo e só então passe os arquivos para a skill.
 - **Só em sites que você tem autorização para analisar**, com o atraso entre requisições e o user agent identificado.
+- **Você escolhe as configurações e sabe o que acontece.** Antes de rodar, a skill apresenta velocidade, limite de URLs, amostra por template, renderização de JavaScript e user agent, com o efeito de cada escolha. Se você não quiser mexer, valem os padrões. A tabela completa está no README do crawler.
 
 As skills que usam rastreio sugerem o crawler quando o ambiente permite: `seo-auditoria-tecnica-priorizada`, `seo-diagnostico-conteudo-pruning`, `seo-presenca-buscas-ia` e `seo-pesquisa-pauta-palavras-chave`. Instalação, opções e critérios de rastreio estão no [README do crawler](seo-crawler/README.md).
 

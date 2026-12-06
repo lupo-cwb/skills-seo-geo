@@ -71,6 +71,22 @@ Principais opções:
 | `--saida` | `rastreio` | Pasta de saída |
 | `--sem-relatorio` | desligado | Não gera o `relatorio.html` |
 
+## Configurações: o que acontece em cada escolha
+
+Se você não quiser mexer em nada, o crawler usa os padrões abaixo. A IA deve apresentar esta tabela antes de rodar e perguntar se você quer mudar algo.
+
+| Configuração | Padrão | O que acontece | Quando mudar |
+|---|---|---|---|
+| Velocidade (`--atraso`) | 1 segundo entre requisições | Cada página espera esse tempo antes de ser pedida. 500 URLs levam cerca de 10 minutos. Se o servidor responder 429 ou 5xx, o crawler dobra a espera sozinho e para depois de 5 erros 5xx seguidos | Aumente para 2 a 5 s em sites de terceiros ou em hospedagem pequena. Diminua só em site próprio, com infraestrutura que aguente |
+| Limite de URLs (`--max-urls`) | 500 | O rastreio para ao chegar no limite. Se sobrarem URLs, o resultado é **amostra**: profundidade, órfãs e links recebidos valem só para o que foi rastreado | Use um valor acima do total de URLs do sitemap para um rastreio completo. O crawler mostra esse total antes de começar |
+| Amostra por template (`--amostra-por-template`) | desligada | Com um número, rastreia no máximo essa quantidade de páginas HTML 200 por template. Basta para achar problemas de template, mas não cobre todas as URLs | Em sites grandes, ou quando o limite não cobre o sitemap |
+| Renderização de JavaScript (`--renderizar`) | desligada | Abre cada página também num navegador headless e compara o HTML cru com o renderizado. Cada URL vira duas cargas, com o dobro do tempo e mais peso no servidor. Exige instalar o Playwright | Em sites que montam conteúdo, links, título ou canonical por JavaScript |
+| User agent (`--user-agent`) | `seo-crawler/0.2.0 (+link da biblioteca)` | É assim que o crawler se identifica para o servidor e nos logs | Raramente. Nunca se passe pelo robô de um buscador: é falsificação, e firewalls validam esses robôs pelo IP |
+| Robô usado no teste do robots.txt (`--robots-ua`) | o próprio user agent do crawler | Define qual grupo de regras do robots.txt é aplicado. O crawler segue as regras desse grupo | Use `Googlebot` para ver o site como o buscador o vê no robots.txt, sem trocar o user agent enviado |
+| Ignorar o robots.txt (`--ignorar-robots`) | desligado | Também baixa as URLs bloqueadas. Não funciona se o robots.txt estiver indisponível | Só em site próprio, com autorização |
+
+Antes de começar, o crawler mostra o plano: total de URLs no sitemap, limite, velocidade, tempo estimado e se o resultado deve sair como amostra.
+
 ## Como pedir na conversa com a IA
 
 Em um ambiente com execução de código, cole o link deste repositório e peça, por exemplo:
@@ -78,7 +94,7 @@ Em um ambiente com execução de código, cole o link deste repositório e peça
 > Use o seo-crawler deste repositório para rastrear https://www.exemplo.com.br com amostra de 30 URLs por template. Depois use o resultado como o rastreio da skill seo-auditoria-tecnica-priorizada.
 
 A IA deve:
-1. Confirmar com você o site, o limite de URLs, se haverá amostra por template e se haverá renderização.
+1. Apresentar a tabela de configurações acima, com os padrões e o que acontece em cada escolha, e perguntar se você quer mudar algo. Se você não quiser mexer, seguir com os padrões.
 2. Confirmar que você tem autorização para rastrear o site.
 3. Rodar o rastreador, mostrar o `resumo.json` e entregar o `relatorio.html`.
 4. Dizer se o resultado é **amostra** ou **rastreio completo** antes de passar os dados para a skill.
